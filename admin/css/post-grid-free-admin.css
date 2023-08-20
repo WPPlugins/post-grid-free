@@ -12,7 +12,6 @@
 }
 .pic_postgrid_settings .option-box:hover {
 }
-
 .pic_postgrid_settings .option-box .option-title {
   font-size: 16px;
   font-weight: bold;
@@ -126,10 +125,10 @@
     overflow: hidden;
 }
 .pick-review a.pick-btn {
-    padding: 0px 10px;
+    padding: 10px 10px;
     font-size: 15px;
-    color: red;
-    background: #fff;
+    color: #fff;
+    background: #135e96;
     text-align: center;
     display: block;
     overflow: hidden;

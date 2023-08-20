@@ -45,4 +45,5 @@
 		$(".box"+nav).css("display","block");
 		$("#pic_postgrid_navtab").val(nav);
 	});
+
 })( jQuery );

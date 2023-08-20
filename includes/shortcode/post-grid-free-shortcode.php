@@ -1,7 +1,7 @@
 <?php
 
 	if( !defined( 'ABSPATH' ) ){
-	    exit;
+		exit;
 	}
 
 	function pic_postgrid_free_shortcode_attr( $atts, $content = null ) {
@@ -11,7 +11,7 @@
 				'id' => '',
 		), $atts);
 		$postid = $atts['id'];
-		
+
 		$pic_postgrid_catlist   					= get_post_meta($postid, 'pic_postgrid_catlist', true);
 		$pic_postgrid_styles   						= get_post_meta($postid, 'pic_postgrid_styles', true);
 		$pic_postgrid_orderby   					= get_post_meta($postid, 'pic_postgrid_orderby', true);
@@ -25,7 +25,6 @@
 		$pic_postgrid_transform_title   			= get_post_meta($postid, 'pic_postgrid_transform_title', true);
 		$pic_postgrid_fontweight_title   			= get_post_meta($postid, 'pic_postgrid_fontweight_title', true);
 		$pic_postgrid_fontstyle_title   			= get_post_meta($postid, 'pic_postgrid_fontstyle_title', true);
-
 
 		// settings
 		$pic_postgrid_hide_author   				= get_post_meta($postid, 'pic_postgrid_hide_author', true);
@@ -78,7 +77,6 @@
 				'order'          => $pic_postgrid_order,
 			);
 	    }
-
 
 		$pic_postquery = new WP_Query( $args );
 

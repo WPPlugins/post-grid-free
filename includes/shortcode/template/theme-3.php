@@ -2,8 +2,7 @@
     if( !defined( 'ABSPATH' ) ){
         exit;
     }
-
-	?>
+?>
 
 	<style>
 		.picgrid-st3-area-<?php echo $postid;?> {

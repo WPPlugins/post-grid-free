@@ -68,7 +68,6 @@
 		$pic_postgrid_columns              = get_post_meta($post->ID, 'pic_postgrid_columns', true);
 		$pic_postgrid_pagesitems           = get_post_meta($post->ID, 'pic_postgrid_pagesitems', true);
 		$pic_postgrid_navtab               = get_post_meta($post->ID, 'pic_postgrid_navtab', true);
-
 		?>
 
 		<div class="pic_postgrid_settings post-grid-metabox">
@@ -128,7 +127,6 @@
 										<span class="sub-heading"><?php _e('Choose Grid Style', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Select Post Categories to display Post Grid. If you did not select any categories it shows all the posts.', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<select name="pic_postgrid_styles" id="pic_postgrid_styles" class="timezone_string">
 											<option value="1" <?php if ( isset ( $pic_postgrid_styles ) ) selected( $pic_postgrid_styles, '1' ); ?>><?php _e('Style 1', 'post-grid-free')?></option>
@@ -143,7 +141,6 @@
 										<span class="sub-heading"><?php _e('Order By', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post Grid order By: Date, Menu Order or Random.', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<select name="pic_postgrid_orderby" id="pic_postgrid_orderby" class="timezone_string">
 											<option value="date" <?php if ( isset ( $pic_postgrid_orderby ) ) selected( $pic_postgrid_orderby, 'date' ); ?>><?php _e('Publish Date', 'post-grid-free')?></option>
@@ -158,7 +155,6 @@
 										<span class="sub-heading"><?php _e('Order', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post Grid order: Descending or Ascending.', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<select name="pic_postgrid_order" id="pic_postgrid_order" class="timezone_string">
 											<option value="DESC" <?php if ( isset ( $pic_postgrid_order ) ) selected( $pic_postgrid_order, 'DESC' ); ?>><?php _e('Descending', 'post-grid-free')?></option>
@@ -183,7 +179,6 @@
 										<span class="sub-heading"><?php _e('Title Font Size', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post Grid Title font size. default font size:20px ', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="number" name="pic_postgrid_size_title" id="pic_postgrid_size_title" maxlength="4" class="timezone_string" value="<?php  if($pic_postgrid_size_title !=''){echo $pic_postgrid_size_title; }else{ echo '20';} ?>">
 									</div>
@@ -194,7 +189,6 @@
 										<span class="sub-heading"><?php _e('Title Line Height', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post Grid Title line height. default:25px ', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="number" name="pic_postgrid_height_title" id="pic_postgrid_height_title" maxlength="4" class="timezone_string" value="<?php  if($pic_postgrid_height_title !=''){echo $pic_postgrid_height_title; }else{ echo '25';} ?>">
 									</div>
@@ -205,7 +199,6 @@
 										<span class="sub-heading"><?php _e('Title Font Color', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post Grid Title text color. default color: #333333', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="text" name="pic_postgrid_color_title" id="pic_postgrid_color_title" class="timezone_string" value="<?php  if($pic_postgrid_color_title !=''){echo $pic_postgrid_color_title; }else{ echo '#333333';} ?>">
 									</div>
@@ -216,7 +209,6 @@
 										<span class="sub-heading"><?php _e('Title Hover Font Color', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post Grid Title Hover text color. default color: #0949e6', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="text" name="pic_postgrid_color_title_hover" id="pic_postgrid_color_title_hover" class="timezone_string" value="<?php  if($pic_postgrid_color_title_hover !=''){echo $pic_postgrid_color_title_hover; }else{ echo '#0949e6';} ?>">
 									</div>
@@ -227,7 +219,6 @@
 										<span class="sub-heading"><?php _e('Title Text Transform', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post Grid Title Text Transform. Default Text Transform: Capitalize', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<select name="pic_postgrid_transform_title" id="pic_postgrid_transform_title" class="timezone_string">
 											<option value="unset" <?php if ( isset ( $pic_postgrid_transform_title ) ) selected( $pic_postgrid_transform_title, 'unset' ); ?>><?php _e('Default', 'post-grid-free')?></option>
@@ -243,7 +234,6 @@
 										<span class="sub-heading"><?php _e('Title Font Weight', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post Grid Title Font Weight. Default Font-Weight: 600', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<select name="pic_postgrid_fontweight_title" id="pic_postgrid_fontweight_title" class="timezone_string">
 											<option value="unset" <?php if ( isset ( $pic_postgrid_fontweight_title ) ) selected( $pic_postgrid_fontweight_title, 'unset' ); ?>><?php _e('Default', 'post-grid-free')?></option>
@@ -262,7 +252,6 @@
 										<span class="sub-heading"><?php _e('Title Font Style', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose post Grid title text Style. default: Normal', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<select name="pic_postgrid_fontstyle_title" id="pic_postgrid_fontstyle_title" class="timezone_string">
 											<option value="normal" <?php if ( isset ( $pic_postgrid_fontstyle_title ) ) selected( $pic_postgrid_fontstyle_title, 'normal' ); ?>><?php _e('Normal', 'post-grid-free')?></option>
@@ -276,7 +265,6 @@
 										<span class="sub-heading"><?php _e('Author (Show/Hide)', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Show or Hide Post Grid Author Information. Default : Show.', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<select name="pic_postgrid_hide_author" id="pic_postgrid_hide_author" class="timezone_string">
 											<option value="1" <?php if ( isset ( $pic_postgrid_hide_author ) ) selected( $pic_postgrid_hide_author, '1' ); ?>><?php _e('Show', 'post-grid-free')?></option>
@@ -290,7 +278,6 @@
 										<span class="sub-heading"><?php _e('Author Font Color', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post Grid Author Font Color. default font color: #333333', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="text" name="pic_postgrid_color_author" id="pic_postgrid_color_author" class="timezone_string" value="<?php  if($pic_postgrid_color_author !=''){echo $pic_postgrid_color_author; }else{ echo '#333333';} ?>">
 									</div>
@@ -301,7 +288,6 @@
 										<span class="sub-heading"><?php _e('Date (Show/Hide)', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Show or Hide Post Grid Date Information. Default : Show.', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<select name="pic_postgrid_hide_postdate" id="pic_postgrid_hide_postdate" class="timezone_string">
 											<option value="1" <?php if ( isset ( $pic_postgrid_hide_postdate ) ) selected( $pic_postgrid_hide_postdate, '1' ); ?>><?php _e('Show', 'post-grid-free')?></option>
@@ -315,7 +301,6 @@
 										<span class="sub-heading"><?php _e('Date Text Color', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose post Grid date color. default: #333333', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="text" name="pic_postgrid_color_postdate" id="pic_postgrid_color_postdate" class="timezone_string" value="<?php  if($pic_postgrid_color_postdate !=''){echo $pic_postgrid_color_postdate; }else{ echo '#333333';} ?>">
 									</div>
@@ -326,7 +311,6 @@
 										<span class="sub-heading"><?php _e('Read More (Show/Hide)', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Show or Hide Post Grid Read More Button. Default : Show.', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<select name="pic_postgrid_hide_readmore" id="pic_postgrid_hide_readmore" class="timezone_string">
 											<option value="1" <?php if ( isset ( $pic_postgrid_hide_readmore ) ) selected( $pic_postgrid_hide_readmore, '1' ); ?>><?php _e('Show', 'post-grid-free')?></option>
@@ -340,7 +324,6 @@
 										<span class="sub-heading"><?php _e('Read More Text Color', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose post Grid read more text color. default color: #333333', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="text" name="pic_postgrid_color_readmore" id="pic_postgrid_color_readmore" class="timezone_string" value="<?php  if($pic_postgrid_color_readmore !=''){echo $pic_postgrid_color_readmore; }else{ echo '#333333';} ?>">
 									</div>
@@ -351,7 +334,6 @@
 										<span class="sub-heading"><?php _e('Read More Text Hover Color', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose post Grid read more hover text color. default color: #0949e6', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="text" name="pic_postgrid_color_readmore_hover" id="pic_postgrid_color_readmore_hover" class="timezone_string" value="<?php  if($pic_postgrid_color_readmore_hover !=''){echo $pic_postgrid_color_readmore_hover; }else{ echo '#0949e6';} ?>">
 									</div>
@@ -362,7 +344,6 @@
 										<span class="sub-heading"><?php _e('Button Font Size', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post details Button font size. default size: 15px', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="number" name="pic_postgrid_size_readmore" id="pic_postgrid_size_readmore" maxlength="4" class="timezone_string" value="<?php if($pic_postgrid_size_readmore !=''){echo $pic_postgrid_size_readmore; }else{ echo '15';} ?>">
 									</div>
@@ -374,7 +355,6 @@
 										<span class="sub-heading"><?php _e('Content Text Color', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose post Grid details text color. default color: #333333', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="text" name="pic_postgrid_color_content" id="pic_postgrid_color_content" class="timezone_string" value="<?php  if($pic_postgrid_color_content !=''){echo $pic_postgrid_color_content; }else{ echo '#333333';} ?>">
 									</div>
@@ -385,7 +365,6 @@
 										<span class="sub-heading"><?php _e('Content Font Size', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post details text size. default size: 15px', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="number" name="pic_postgrid_size_content" id="pic_postgrid_size_content" maxlength="4" class="timezone_string" value="<?php if($pic_postgrid_size_content !=''){echo $pic_postgrid_size_content; }else{ echo '15';} ?>">
 									</div>
@@ -396,7 +375,6 @@
 										<span class="sub-heading"><?php _e('Grid Background Color', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post Grid Items Background color. default color: #fdfdfd', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="text" name="pic_postgrid_background_items" id="pic_postgrid_background_items" class="timezone_string" value="<?php  if($pic_postgrid_background_items !=''){echo $pic_postgrid_background_items; }else{ echo '#fdfdfd';} ?>">
 									</div>
@@ -407,7 +385,6 @@
 										<span class="sub-heading"><?php _e('Grid Border Color', 'post-grid-free')?></span>
 										<span class="sub-description"><?php _e('Choose Post Grid Items Border color. default color: #dddddd', 'post-grid-free')?> </span>
 									</div>
-
 									<div class="pic-postgrid-customizer-selected">
 										<input type="text" name="pic_postgrid_bordercolor_items" id="pic_postgrid_bordercolor_items" class="timezone_string" value="<?php  if($pic_postgrid_bordercolor_items !=''){echo $pic_postgrid_bordercolor_items; }else{ echo '#dddddd';} ?>">
 									</div>
@@ -613,19 +590,18 @@
 	}
 	add_action('save_post', 'pic_postgrid_free_metainfo_saves');
 
-	function pic_postgrid_free_shortcodes( $post, $args ) {?>
+	function pic_postgrid_free_shortcodes( $post, $args ) { ?>
 		<p class="option-info"><?php _e('Copy this shortcode and paste on page, post or widget section where you want to display Post Grid.','post-grid-free'); ?></p>
 		<textarea cols="35" rows="1" onClick="this.select();" >[picpostgirds <?php echo 'id="'.$post->ID.'"';?>]</textarea>
 		<?php
-	}	
+	}
 
-
-	function pic_postgrid_free_ratings( $post, $args ) {?>
-			<div class="support-area">
-				<p><?php _e( 'If you need any help or found any bugs in our plugin please do not hesitate to post it on plugin support section. we are happy to solve our plugin issues.', 'post-grid-free' ); ?></p>
-				<div class="pick-review">
-					<a target="_blank" class="pick-btn" href="https://pickelements.com/contact"><?php _e( 'Support', 'post-grid-free'); ?></a>
-				</div>
+	function pic_postgrid_free_ratings( $post, $args ) { ?>
+		<div class="support-area">
+			<p><?php _e( 'If you need any help or found any bugs in our plugin please do not hesitate to post it on plugin support section. we are happy to solve our plugin issues.', 'post-grid-free' ); ?></p>
+			<div class="pick-review">
+				<a target="_blank" class="pick-btn" href="https://pickelements.com/contact"><?php _e( 'Support', 'post-grid-free'); ?></a>
 			</div>
-			<?php
+		</div>
+		<?php
 	}	

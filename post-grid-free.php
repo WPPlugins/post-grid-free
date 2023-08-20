@@ -3,7 +3,7 @@
 	Plugin Name: Post Grid Free
 	Plugin URI: https://pickelements.com/postgrid
 	Description: Post Grid Free is a fully Responsive WordPress Plugin to display your WordPress post with different styles.
-	Version: 1.0
+	Version: 1.0.1
 	Author: Pickelements
 	Author URI: https://pickelements.com
 	License: GPLv2
@@ -23,7 +23,6 @@
 	function pic_postgrid_free_init_scripts(){
 		wp_enqueue_style('pic-grid-font', PIC_POSTGRID_FREE_PLUGIN_PATH.'public/css/font-awesome.css');
 		wp_enqueue_style('pic-grid-public-css', PIC_POSTGRID_FREE_PLUGIN_PATH.'public/css/post-grid-free-public.css');
-
 		wp_enqueue_script( 'jquery' );
 		wp_enqueue_script('pic-postgrid-public-js', plugins_url( '/public/js/post-grid-free-public.js', __FILE__ ), array('jquery'), '1.0.0', false);
 	}
@@ -37,7 +36,7 @@
 
 	# Admin enqueue scripts
 	function pic_grid_admin_enqueue_scripts(){
-		wp_enqueue_style('pic-post-grid-admin-css', PIC_POSTGRID_FREE_PLUGIN_PATH.'admin/css/post-grid-free-admin.css');	
+		wp_enqueue_style('pic-post-grid-admin-css', PIC_POSTGRID_FREE_PLUGIN_PATH.'admin/css/post-grid-free-admin.css');
 		wp_enqueue_script( 'jquery' );
 		wp_enqueue_script('pic-post-grid-admin-js', PIC_POSTGRID_FREE_PLUGIN_PATH.'admin/js/post-grid-free-admin.js', array('jquery'), '1.0.0', true );
 		wp_enqueue_style('wp-color-picker');

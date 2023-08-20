@@ -1,9 +1,8 @@
 <?php
     if( !defined( 'ABSPATH' ) ){
-        exit;
-    }
-
-	?>
+    	exit;
+	}
+?>
 
 	<style>
 		.picgrid-st1-area-<?php echo $postid;?>{
@@ -96,9 +95,7 @@
 		    margin-left:5px;
 		    font-size: 12px;
 		}
-
 	</style>
-
 
 	<div class="picgrid-st1-area-<?php echo $postid;?>">
 		<?php
