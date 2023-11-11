@@ -1,4 +1,5 @@
 <?php
+
 	if ( ! defined('ABSPATH')) exit;  // if direct access 	
 
 	function pic_postgrid_register_metaarea(){
