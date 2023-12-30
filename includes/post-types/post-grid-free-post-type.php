@@ -1,5 +1,4 @@
 <?php
-
 	if ( ! defined('ABSPATH')) exit;  // if direct access
 
 	// Register Custom Post Type

@@ -73,8 +73,7 @@
   font-weight: bold;
   margin: 25px 0;
 }
-.pic_postgrid_settings .expandable {
-}
+.pic_postgrid_settings .expandable {}
 .pic_postgrid_settings .expandable .items {
   background: none repeat scroll 0 0 rgb(255, 255, 255);
   border-bottom: 1px solid rgb(153, 153, 153);
@@ -184,7 +183,6 @@
     overflow: hidden;
     margin-right: 0px;
 }
-
 select#pic_postslider_styles, #pic_postgrid_styles, #pic_postgrid_pagesitems, #pic_postgrid_columns, #pic_postgrid_orderby, #pic_postgrid_order, #pic_postslider_orderby, #pic_postslider_order, #pic_postgrid_size_title, #pic_postgrid_height_title, #pic_postgrid_size_readmore, #pic_postgrid_transform_title, #pic_postgrid_fontweight_title, #pic_postgrid_fontstyle_title, #pic_postgrid_hide_author, #pic_postgrid_hide_postdate, #pic_postgrid_hide_readmore, #pic_postgrid_size_content, #pic_slideritem_autoplay, #pic_slideritem_autohide, #pic_slideritem_centermode, #pic_slideritem_autoplayspeed, #pic_slideritem_stophover, #pic_slideritem_autoplaytimeout, #pic_sliderallitem, #pic_sliderallitemdesktop, #pic_sliderallitemdesktopsmall, #pic_sliderallitemmobile, #pic_slideritem_loop, #pic_slideritem_margin, #pic_slideritem_navigation, #pic_slideritem_navigation_position, #pic_slideritem_pagination, #pic_slideritem_pagination_style, #pic_slideritem_paginationposition{
     height: 35px;
     border-radius: 0;
