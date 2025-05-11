@@ -1,5 +1,8 @@
 <?php
-	if ( ! defined('ABSPATH')) exit;  // if direct access 	
+
+	if( !defined( 'ABSPATH' ) ){
+		exit;
+	}	
 
 	function pic_postgrid_register_metaarea(){
 		add_meta_box(
@@ -9,7 +12,6 @@
 			'picgridfree', 										# $page
 			'normal'
 		);
-
 		add_meta_box(
 			'pic_postgrid_all_metaboxes_id0', 						# Metabox
 			__( 'Post Grid Shortcode', 'post-grid-free' ),  		# Title
@@ -17,7 +19,6 @@
 			'picgridfree', 										# $page
 			'side'
 		);
-
 		add_meta_box(
 			'pic_postgrid_all_metaboxes_id1', 						# Metabox
 			__( 'Need Support', 'post-grid-free' ),  				# Title

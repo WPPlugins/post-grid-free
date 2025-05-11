@@ -1,5 +1,8 @@
 <?php
-	if ( ! defined('ABSPATH')) exit;  // if direct access
+
+	if( !defined( 'ABSPATH' ) ){
+		exit;
+	}
 
 	// Register Custom Post Type
 	function pic_postgrid_free_mainpost_register() {
