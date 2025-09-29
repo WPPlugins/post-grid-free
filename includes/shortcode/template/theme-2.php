@@ -1,10 +1,8 @@
 <?php
-
     if( !defined( 'ABSPATH' ) ){
         exit;
     }
-
-	?>
+?>
 
 	<style>
 		.picgrid-st2-area-<?php echo esc_attr($postid); ?>{
@@ -124,7 +122,6 @@
 		    font-size: 12px;
 		}
 	</style>
-
 
 	<div class="picgrid-st2-area-<?php echo esc_attr($postid); ?>">
 		<?php

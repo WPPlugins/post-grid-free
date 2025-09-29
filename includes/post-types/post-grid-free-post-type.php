@@ -73,7 +73,7 @@
 
 	# Post Grid Free Display Shortcode or Do Shortcode
 	function pic_postgrid_free_add_posts_shortcode_display( $column, $post_id ) {
-		 if ( $column == 'shortcode' ){
+		if ( $column == 'shortcode' ){
 			?>
 			<input style="background:#ddd" type="text" onClick="this.select();" value="[picpostgirds <?php echo 'id=&quot;'.$post_id.'&quot;';?>]" />
 			<?php

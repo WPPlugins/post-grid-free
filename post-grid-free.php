@@ -3,7 +3,7 @@
 	Plugin Name: Post Grid Free
 	Plugin URI: https://pickelements.com/postgrid
 	Description: Post Grid Free is a fully Responsive WordPress Plugin to display your WordPress post with different styles.
-	Version: 1.0.6
+	Version: 1.0.7
 	Author: Pickelements
 	Author URI: https://pickelements.com
 	License: GPLv2
@@ -11,16 +11,21 @@
 	Domain Path: /languages
 	*/
 
-	#Exit if accessed directly
+	// Exit if accessed directly
 	if( !defined( 'ABSPATH' ) ){
 		exit;
 	}
 
+	// Define plugin constants
 	define('PIC_POSTGRID_FREE_PLUGIN_PATH', WP_PLUGIN_URL . '/' . plugin_basename( dirname(__FILE__) ) . '/' );
 	define('pic_postgrid_free_plugin_dir', plugin_dir_path( __FILE__ ) );
+
+	// Allow shortcodes in text widgets
 	add_filter('widget_text', 'do_shortcode');
 
-	# load plugin style & scripts
+	/**
+	 * Enqueue frontend scripts and styles
+	 */
 	function pic_postgrid_free_init_scripts(){
 		wp_enqueue_style('pic-grid-font', plugins_url( '/public/css/font-awesome.css' , __FILE__ ) );
 		wp_enqueue_style('pic-grid-public-css', plugins_url( '/public/css/post-grid-free-public.css' , __FILE__ ) );
@@ -29,13 +34,17 @@
 	}
 	add_action('wp_enqueue_scripts', 'pic_postgrid_free_init_scripts');
 
-	# load plugin textdomain
+	/**
+	 * Load plugin text domain for translations
+	 */
 	function pic_postgrid_free_load_textdomain(){
 		load_plugin_textdomain('post-grid-free', false, dirname(plugin_basename( __FILE__ )) . '/languages/');
 	}
 	add_action('plugins_loaded', 'pic_postgrid_free_load_textdomain');
 
-	# Admin enqueue scripts
+	/**
+	 * Enqueue admin scripts and styles
+	 */
 	function pic_grid_admin_enqueue_scripts(){
 		wp_enqueue_style('pic-post-grid-admin-css', plugins_url( '/admin/css/post-grid-free-admin.css' , __FILE__ ) );
 		wp_enqueue_script( 'jquery' );
@@ -45,11 +54,17 @@
 	}
 	add_action('admin_enqueue_scripts', 'pic_grid_admin_enqueue_scripts');
 
-	# Post Type
+	/**
+	 * Register custom post type for Post Slider
+	 */
 	require_once( 'includes/post-types/post-grid-free-post-type.php' );
 
-	# Metaboxes
+	/**
+	 * Include metaboxes for custom fields
+	 */
 	require_once( 'includes/meta-boxes/post-grid-free-metaboxes.php' );
 
-	# Shortcode
+	/**
+	 * Include shortcode for frontend display
+	 */
 	require_once( 'includes/shortcode/post-grid-free-shortcode.php' );
