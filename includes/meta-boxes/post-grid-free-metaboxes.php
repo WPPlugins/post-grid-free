@@ -402,31 +402,30 @@
 					<!-- Start Tab Two -->
 					<div class="option-box">
 						<p class="option-title">Grid Settings</p>
-							<div class="pic-postgrid-customizer-inner">
-								<div class="pic-postgrid-customizer-heading">
-									<span class="sub-heading"><?php _e('Select Grid Column', 'post-grid-free'); ?></span>
-									<span class="sub-description"><?php _e('Choose Post Grid Total Column. default', 'post-grid-free'); ?> </span>
-								</div>
+						<div class="pic-postgrid-customizer-inner">
+							<div class="pic-postgrid-customizer-heading">
+								<span class="sub-heading"><?php _e('Select Grid Column', 'post-grid-free'); ?></span>
+								<span class="sub-description"><?php _e('Choose Post Grid Total Column. default', 'post-grid-free'); ?> </span>
+							</div>
 
-								<div class="pic-postgrid-customizer-selected">
-									<select name="pic_postgrid_columns" id="pic_postgrid_columns" class="timezone_string">
-										<option value="3" <?php if ( isset ( $pic_postgrid_columns ) ) selected( $pic_postgrid_columns, '3' ); ?>><?php _e('3 Column', 'post-grid-free'); ?></option>
-										<option value="4" <?php if ( isset ( $pic_postgrid_columns ) ) selected( $pic_postgrid_columns, '4' ); ?>><?php _e('4 Column', 'post-grid-free'); ?></option>
-									</select>
-								</div>
-							</div><!-- End Order By -->
+							<div class="pic-postgrid-customizer-selected">
+								<select name="pic_postgrid_columns" id="pic_postgrid_columns" class="timezone_string">
+									<option value="3" <?php if ( isset ( $pic_postgrid_columns ) ) selected( $pic_postgrid_columns, '3' ); ?>><?php _e('3 Column', 'post-grid-free'); ?></option>
+									<option value="4" <?php if ( isset ( $pic_postgrid_columns ) ) selected( $pic_postgrid_columns, '4' ); ?>><?php _e('4 Column', 'post-grid-free'); ?></option>
+								</select>
+							</div>
+						</div><!-- End Order By -->
 
-							<div class="pic-postgrid-customizer-inner">
-								<div class="pic-postgrid-customizer-heading">
-									<span class="sub-heading"><?php _e('Total Items Display', 'post-grid-free'); ?></span>
-									<span class="sub-description"><?php _e('Select Grid Post Total items you want to display. default: 12. if you do not want to show Pagination use (-1)', 'post-grid-free'); ?> </span>
-								</div>
+						<div class="pic-postgrid-customizer-inner">
+							<div class="pic-postgrid-customizer-heading">
+								<span class="sub-heading"><?php _e('Total Items Display', 'post-grid-free'); ?></span>
+								<span class="sub-description"><?php _e('Select Grid Post Total items you want to display. default: 12. if you do not want to show Pagination use (-1)', 'post-grid-free'); ?> </span>
+							</div>
 
-								<div class="pic-postgrid-customizer-selected">
-									<input type="number" name="pic_postgrid_pagesitems" id="pic_postgrid_pagesitems" maxlength="4" class="timezone_string" value="<?php if($pic_postgrid_pagesitems !=''){echo $pic_postgrid_pagesitems; }else{ echo '12';} ?>">
-								</div>
-							</div><!-- End Text Size -->
-
+							<div class="pic-postgrid-customizer-selected">
+								<input type="number" name="pic_postgrid_pagesitems" id="pic_postgrid_pagesitems" maxlength="4" class="timezone_string" value="<?php if($pic_postgrid_pagesitems !=''){echo $pic_postgrid_pagesitems; }else{ echo '12';} ?>">
+							</div>
+						</div><!-- End Text Size -->
 					</div>
 				</li>
 			</ul>
