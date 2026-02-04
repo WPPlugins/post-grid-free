@@ -3,8 +3,8 @@ Contributors: Pickelements
 Donate link: https://pickelements.com/postgrid
 Tags:  post, grid, post grid, post gird shortcode, WordPress Post Grid, nice Grid.
 Requires at least: 4.0
-Tested up to: 6.8.2
-Stable tag: 1.0.8
+Tested up to: 6.8.3
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,10 @@ When plugin active & all setup done please copy shortcode from shortcode page an
 
 
 == Changelog ==
+
+= 1.0.9 =
+* Added New Options.
+ * Latest Version Compatibility Issue.
 
 = 1.0.8 =
 * Added New Options.

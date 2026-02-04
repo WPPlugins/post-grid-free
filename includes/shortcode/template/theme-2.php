@@ -6,7 +6,8 @@
 
 	<style>
 		.picgrid-st2-area-<?php echo esc_attr($postid); ?>{
-		    display: block;
+		    display: flex;
+		    flex-wrap: wrap;
 		    overflow: hidden;
 		}
 		.picgrid-st2-area-<?php echo esc_attr($postid); ?> .picgrid-single-items {
@@ -128,7 +129,7 @@
 		while ( $pic_postquery->have_posts() ) : $pic_postquery->the_post();
 			$content = get_the_content(get_the_ID());
 		?>
-		<div class="picgrids-col-lg-<?php echo esc_attr( $pic_postgrid_columns ); ?> picgrids-col-md-2 picgrids-col-sm-2 picgrids-col-xs-1">
+		<div class="picgrids-col-lg-<?php echo esc_attr( $pic_postgrid_columns ); ?> picgrids-col-md-<?php echo esc_attr( $pic_postgrid_laptop_columns ); ?> picgrids-col-sm-<?php echo esc_attr( $pic_postgrid_tablet_columns ); ?> picgrids-col-xs-<?php echo esc_attr( $pic_postgrid_mobile_columns ); ?>">
 			<div class="picgrid-single-items">
 				<?php if(has_post_thumbnail()) : ?>
 				<div class="pic-picgrid-thumbnail">

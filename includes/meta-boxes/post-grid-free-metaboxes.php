@@ -66,9 +66,19 @@
 		$pic_postgrid_bordercolor_items    = get_post_meta($post->ID, 'pic_postgrid_bordercolor_items', true);
 		$pic_postgrid_color_content        = get_post_meta($post->ID, 'pic_postgrid_color_content', true);
 		$pic_postgrid_size_content         = get_post_meta($post->ID, 'pic_postgrid_size_content', true);
-		$pic_postgrid_columns              = get_post_meta($post->ID, 'pic_postgrid_columns', true);
+		$pic_postgrid_columns             = get_post_meta($post->ID, 'pic_postgrid_columns', true) ?: '3';
+		$pic_postgrid_laptop_columns      = get_post_meta($post->ID, 'pic_postgrid_laptop_columns', true) ?: '3';
+		$pic_postgrid_tablet_columns      = get_post_meta($post->ID, 'pic_postgrid_tablet_columns', true) ?: '2';
+		$pic_postgrid_mobile_columns      = get_post_meta($post->ID, 'pic_postgrid_mobile_columns', true) ?: '1';
 		$pic_postgrid_pagesitems           = get_post_meta($post->ID, 'pic_postgrid_pagesitems', true);
 		$pic_postgrid_navtab               = get_post_meta($post->ID, 'pic_postgrid_navtab', true);
+		if ( empty( $pic_postgrid_navtab ) ) {
+		    $pic_postgrid_navtab = 1;
+		}
+
+		// Add nonce field for security
+		wp_nonce_field( 'pic_postgrid_meta_save', 'pic_postgrid_meta_nonce' );
+
 		?>
 
 		<div class="pic_postgrid_settings post-grid-metabox">
@@ -76,7 +86,6 @@
 			<ul class="tab-nav">
 				<li nav="1" class="nav1 <?php if($pic_postgrid_navtab == 1){echo "active";}?>"><?php _e('Post Query','post-grid-free'); ?></li>
 				<li nav="2" class="nav2 <?php if($pic_postgrid_navtab == 2){echo "active";}?>"><?php _e('General Settings ','post-grid-free'); ?></li>
-				<li nav="3" class="nav3 <?php if($pic_postgrid_navtab == 3){echo "active";}?>"><?php _e('Grid Settings ','post-grid-free'); ?></li>
 			</ul> <!-- tab-nav end -->
 			<?php
 				$getNavValue = "";
@@ -95,8 +104,8 @@
 							<div class="pic-postgrid-customizer-areas">
 								<div class="pic-postgrid-customizer-inner">
 									<div class="pic-postgrid-customizer-heading">
-										<span class="sub-heading"><?php _e('Choose Post Categories', 'post-grid-free'); ?></span>
-										<span class="sub-description"><?php _e('Select Post Categories to display Post Grid. If you did not select any categories it shows all the posts.', 'post-grid-free'); ?> </span>
+										<span class="sub-heading"><?php _e('Select Categories', 'post-grid-free'); ?></span>
+										<span class="sub-description"><?php _e('The category names will only be visible when posts are published within any categories.', 'post-grid-free'); ?> </span>
 									</div>
 
 									<div class="pic-postgrid-customizer-selected">
@@ -139,13 +148,28 @@
 
 								<div class="pic-postgrid-customizer-inner">
 									<div class="pic-postgrid-customizer-heading">
+										<span class="sub-heading"><?php _e('Posts Limit', 'post-grid-free'); ?></span>
+										<span class="sub-description"><?php _e('Limit number of posts to show.', 'post-grid-free'); ?> </span>
+									</div>
+
+									<div class="pic-postgrid-customizer-selected">
+										<input type="number" name="pic_postgrid_pagesitems" id="pic_postgrid_pagesitems" maxlength="4" class="timezone_string" value="<?php if($pic_postgrid_pagesitems !=''){echo $pic_postgrid_pagesitems; }else{ echo '12';} ?>">
+									</div>
+								</div><!-- End Text Size -->
+
+								<div class="pic-postgrid-customizer-inner">
+									<div class="pic-postgrid-customizer-heading">
 										<span class="sub-heading"><?php _e('Order By', 'post-grid-free'); ?></span>
-										<span class="sub-description"><?php _e('Choose Post Grid order By: Date, Menu Order or Random.', 'post-grid-free'); ?> </span>
+										<span class="sub-description"><?php _e('Select an order by option.', 'post-grid-free'); ?> </span>
 									</div>
 									<div class="pic-postgrid-customizer-selected">
 										<select name="pic_postgrid_orderby" id="pic_postgrid_orderby" class="timezone_string">
 											<option value="date" <?php if ( isset ( $pic_postgrid_orderby ) ) selected( $pic_postgrid_orderby, 'date' ); ?>><?php _e('Publish Date', 'post-grid-free'); ?></option>
-											<option value="menu_order" <?php if ( isset ( $pic_postgrid_orderby ) ) selected( $pic_postgrid_orderby, 'menu_order' ); ?>><?php _e('Order', 'post-grid-free'); ?></option>
+											<option value="title" <?php if ( isset ( $pic_postgrid_orderby ) ) selected( $pic_postgrid_orderby, 'title' ); ?>><?php _e('Title', 'post-grid-free'); ?></option>
+											<option value="ID" <?php if ( isset ( $pic_postgrid_orderby ) ) selected( $pic_postgrid_orderby, 'ID' ); ?>><?php _e('ID', 'post-grid-free'); ?></option>
+											<option value="author" <?php if ( isset ( $pic_postgrid_orderby ) ) selected( $pic_postgrid_orderby, 'author' ); ?>><?php _e('Author', 'post-grid-free'); ?></option>
+											<option value="name" <?php if ( isset ( $pic_postgrid_orderby ) ) selected( $pic_postgrid_orderby, 'name' ); ?>><?php _e('Name', 'post-grid-free'); ?></option>
+											<option value="menu_order" <?php if ( isset ( $pic_postgrid_orderby ) ) selected( $pic_postgrid_orderby, 'menu_order' ); ?>><?php _e('Menu Order', 'post-grid-free'); ?></option>
 											<option value="rand" <?php if ( isset ( $pic_postgrid_orderby ) ) selected( $pic_postgrid_orderby, 'rand' ); ?>><?php _e('Random', 'post-grid-free'); ?></option>
 										</select>
 									</div>
@@ -154,7 +178,7 @@
 								<div class="pic-postgrid-customizer-inner">
 									<div class="pic-postgrid-customizer-heading">
 										<span class="sub-heading"><?php _e('Order', 'post-grid-free'); ?></span>
-										<span class="sub-description"><?php _e('Choose Post Grid order: Descending or Ascending.', 'post-grid-free'); ?> </span>
+										<span class="sub-description"><?php _e('Select an order option.', 'post-grid-free'); ?> </span>
 									</div>
 									<div class="pic-postgrid-customizer-selected">
 										<select name="pic_postgrid_order" id="pic_postgrid_order" class="timezone_string">
@@ -163,6 +187,70 @@
 										</select>
 									</div>
 								</div><!-- End Order -->
+
+								<div class="pic-postgrid-customizer-inner">
+									<div class="pic-postgrid-customizer-heading">
+										<span class="sub-heading"><?php _e('Grid Column', 'post-grid-free'); ?></span>
+										<span class="sub-description"><?php _e('Select Posts grid column.', 'post-grid-free'); ?> </span>
+									</div>
+
+									<div class="pic-postgrid-customizer-selected">
+										<div class="pic-device-columns">
+										    <!-- Desktop Columns -->
+										    <label for="pic_postgrid_columns" class="tp-device-label">
+										        <div class="tp-device-header">
+										            <span class="dashicons dashicons-desktop"></span>
+										            <span><?php echo __('Desktop', 'post-grid-free'); ?></span>
+										        </div>
+										        <input type="number" name="pic_postgrid_columns" id="pic_postgrid_columns" value="<?php echo esc_attr($pic_postgrid_columns); ?>" min="1" max="6">
+										    </label>
+
+										    <!-- Laptop Columns -->
+										    <label for="pic_postgrid_laptop_columns" class="tp-device-label">
+										        <div class="tp-device-header">
+										            <span class="dashicons dashicons-laptop"></span>
+										            <span><?php echo __('Laptop', 'post-grid-free'); ?></span>
+										        </div>
+										        <input type="number" min="1" max="6" name="pic_postgrid_laptop_columns" id="pic_postgrid_laptop_columns" value="<?php echo esc_attr($pic_postgrid_laptop_columns); ?>">
+										    </label>
+
+										    <!-- Tablet Columns -->
+										    <label for="pic_postgrid_tablet_columns" class="tp-device-label">
+										        <div class="tp-device-header">
+										            <span class="dashicons dashicons-tablet"></span>
+										            <span><?php echo __('Tablet', 'post-grid-free'); ?></span>
+										        </div>
+										        <input type="number" name="pic_postgrid_tablet_columns" id="pic_postgrid_tablet_columns" value="<?php echo esc_attr($pic_postgrid_tablet_columns); ?>" min="1" max="6">
+										    </label>
+
+										    <!-- Mobile Columns -->
+										    <label for="pic_postgrid_mobile_columns" class="tp-device-label">
+										        <div class="tp-device-header">
+										            <span class="dashicons dashicons-smartphone"></span>
+										            <span><?php echo __('Mobile', 'post-grid-free'); ?></span>
+										        </div>
+										        <input type="number" name="pic_postgrid_mobile_columns" id="pic_postgrid_mobile_columns" value="<?php echo esc_attr($pic_postgrid_mobile_columns); ?>" min="1" max="6">
+										    </label>
+										</div>
+									</div>
+								</div><!-- End Order By -->
+								<style>
+								.pic-device-columns {
+								    display: flex;
+								    gap: 15px;
+								}
+								.tp-device-label {
+								    display: flex;
+								    flex-direction: column;
+								    align-items: center;
+								}
+								input#pic_postgrid_columns,
+								input#pic_postgrid_laptop_columns,
+								input#pic_postgrid_tablet_columns,
+								input#pic_postgrid_mobile_columns {
+								    width: 75px;
+								}
+								</style>
 							</div>
 						</div>
 					</div>
@@ -350,7 +438,6 @@
 									</div>
 								</div><!-- End Text Size -->
 
-
 								<div class="pic-postgrid-customizer-inner">
 									<div class="pic-postgrid-customizer-heading">
 										<span class="sub-heading"><?php _e('Content Text Color', 'post-grid-free'); ?></span>
@@ -395,39 +482,6 @@
 						</div>
 					</div>
 				</li>
-
-				<!-- Tab 4  -->
-				<li style="<?php if($pic_postgrid_navtab == 3){echo "display: block;";} else{ echo "display: none;"; }?>" class="box3 tab-box <?php if($pic_postgrid_navtab == 3){echo "active";}?>">
-
-					<!-- Start Tab Two -->
-					<div class="option-box">
-						<p class="option-title">Grid Settings</p>
-						<div class="pic-postgrid-customizer-inner">
-							<div class="pic-postgrid-customizer-heading">
-								<span class="sub-heading"><?php _e('Select Grid Column', 'post-grid-free'); ?></span>
-								<span class="sub-description"><?php _e('Choose Post Grid Total Column. default', 'post-grid-free'); ?> </span>
-							</div>
-
-							<div class="pic-postgrid-customizer-selected">
-								<select name="pic_postgrid_columns" id="pic_postgrid_columns" class="timezone_string">
-									<option value="3" <?php if ( isset ( $pic_postgrid_columns ) ) selected( $pic_postgrid_columns, '3' ); ?>><?php _e('3 Column', 'post-grid-free'); ?></option>
-									<option value="4" <?php if ( isset ( $pic_postgrid_columns ) ) selected( $pic_postgrid_columns, '4' ); ?>><?php _e('4 Column', 'post-grid-free'); ?></option>
-								</select>
-							</div>
-						</div><!-- End Order By -->
-
-						<div class="pic-postgrid-customizer-inner">
-							<div class="pic-postgrid-customizer-heading">
-								<span class="sub-heading"><?php _e('Total Items Display', 'post-grid-free'); ?></span>
-								<span class="sub-description"><?php _e('Select Grid Post Total items you want to display. default: 12. if you do not want to show Pagination use (-1)', 'post-grid-free'); ?> </span>
-							</div>
-
-							<div class="pic-postgrid-customizer-selected">
-								<input type="number" name="pic_postgrid_pagesitems" id="pic_postgrid_pagesitems" maxlength="4" class="timezone_string" value="<?php if($pic_postgrid_pagesitems !=''){echo $pic_postgrid_pagesitems; }else{ echo '12';} ?>">
-							</div>
-						</div><!-- End Text Size -->
-					</div>
-				</li>
 			</ul>
 		</div>
 
@@ -441,148 +495,212 @@
 
 	# Accordion Plus Shortcode page MetaBox Options Save
 	function pic_postgrid_free_metainfo_saves($post_id){
-		# Doing autosave then return.
-		if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE)
-		return;
+		// Verify nonce
+		if ( ! isset( $_POST['pic_postgrid_meta_nonce'] ) || 
+		     ! wp_verify_nonce( $_POST['pic_postgrid_meta_nonce'], 'pic_postgrid_meta_save' ) ) {
+			return;
+		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_catlist'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_catlist', $_POST[ 'pic_postgrid_catlist' ]  );
+		// Check for autosave
+		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+			return;
+		}
+
+		// Check user capability
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+
+		// Checks for input and sanitizes/saves if needed
+		if ( isset( $_POST['pic_postgrid_catlist'] ) ) {
+		    if ( is_array( $_POST['pic_postgrid_catlist'] ) ) {
+		        // Sanitize each value in the array
+		        $sanitized_cats = array_map( 'sanitize_text_field', $_POST['pic_postgrid_catlist'] );
+		    } else {
+		        // Sanitize the single value if not an array
+		        $sanitized_cats = sanitize_text_field( $_POST['pic_postgrid_catlist'] );
+		    }
+		    update_post_meta( $post_id, 'pic_postgrid_catlist', $sanitized_cats );
 		} else {
-            update_post_meta( $post_id, 'pic_postgrid_catlist', 'unchecked' );
-        }
-
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_styles'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_styles', $_POST[ 'pic_postgrid_styles' ]  );
+		    update_post_meta( $post_id, 'pic_postgrid_catlist', 'unchecked' );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_orderby'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_orderby', $_POST[ 'pic_postgrid_orderby' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_styles' ] ) ) {
+			$pic_postgrid_styles = sanitize_text_field( $_POST['pic_postgrid_styles'] );
+			update_post_meta( $post_id, 'pic_postgrid_styles', $pic_postgrid_styles );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_order'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_order', $_POST[ 'pic_postgrid_order' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_orderby' ] ) ) {
+			$pic_postgrid_orderby = sanitize_text_field( $_POST['pic_postgrid_orderby'] );
+			update_post_meta( $post_id, 'pic_postgrid_orderby', $pic_postgrid_orderby );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_size_title'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_size_title', $_POST[ 'pic_postgrid_size_title' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_order' ] ) ) {
+			$pic_postgrid_order = sanitize_text_field( $_POST['pic_postgrid_order'] );
+			update_post_meta( $post_id, 'pic_postgrid_order', $pic_postgrid_order );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_height_title'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_height_title', $_POST[ 'pic_postgrid_height_title' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_size_title' ] ) ) {
+			$pic_postgrid_size_title = sanitize_text_field( $_POST['pic_postgrid_size_title'] );
+			update_post_meta( $post_id, 'pic_postgrid_size_title', $pic_postgrid_size_title );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_color_title'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_color_title', $_POST[ 'pic_postgrid_color_title' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_height_title' ] ) ) {
+			$pic_postgrid_height_title = sanitize_text_field( $_POST['pic_postgrid_height_title'] );
+			update_post_meta( $post_id, 'pic_postgrid_height_title', $pic_postgrid_height_title );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_color_title_hover'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_color_title_hover', $_POST[ 'pic_postgrid_color_title_hover' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_color_title' ] ) ) {
+			$pic_postgrid_color_title = sanitize_hex_color( $_POST['pic_postgrid_color_title'] );
+			update_post_meta( $post_id, 'pic_postgrid_color_title', $pic_postgrid_color_title );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['ppoint_title_alignment'] ) ) {
-			update_post_meta( $post_id, 'ppoint_title_alignment', $_POST[ 'ppoint_title_alignment' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_color_title_hover' ] ) ) {
+			$pic_postgrid_color_title_hover = sanitize_hex_color( $_POST['pic_postgrid_color_title_hover'] );
+			update_post_meta( $post_id, 'pic_postgrid_color_title_hover', $pic_postgrid_color_title_hover );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_transform_title'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_transform_title', $_POST[ 'pic_postgrid_transform_title' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'ppoint_title_alignment' ] ) ) {
+			$ppoint_title_alignment = sanitize_text_field( $_POST['ppoint_title_alignment'] );
+			update_post_meta( $post_id, 'ppoint_title_alignment', $ppoint_title_alignment );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_fontweight_title'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_fontweight_title', $_POST[ 'pic_postgrid_fontweight_title' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_transform_title' ] ) ) {
+			$pic_postgrid_transform_title = sanitize_text_field( $_POST['pic_postgrid_transform_title'] );
+			update_post_meta( $post_id, 'pic_postgrid_transform_title', $pic_postgrid_transform_title );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_fontstyle_title'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_fontstyle_title', $_POST[ 'pic_postgrid_fontstyle_title' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_fontweight_title' ] ) ) {
+			$pic_postgrid_fontweight_title = sanitize_text_field( $_POST['pic_postgrid_fontweight_title'] );
+			update_post_meta( $post_id, 'pic_postgrid_fontweight_title', $pic_postgrid_fontweight_title );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_color_author'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_color_author', $_POST[ 'pic_postgrid_color_author' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_fontstyle_title' ] ) ) {
+			$pic_postgrid_fontstyle_title = sanitize_text_field( $_POST['pic_postgrid_fontstyle_title'] );
+			update_post_meta( $post_id, 'pic_postgrid_fontstyle_title', $pic_postgrid_fontstyle_title );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_hide_author'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_hide_author', $_POST[ 'pic_postgrid_hide_author' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_color_author' ] ) ) {
+			$pic_postgrid_color_author = sanitize_hex_color( $_POST['pic_postgrid_color_author'] );
+			update_post_meta( $post_id, 'pic_postgrid_color_author', $pic_postgrid_color_author );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_hide_postdate'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_hide_postdate', $_POST[ 'pic_postgrid_hide_postdate' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_hide_author' ] ) ) {
+			$pic_postgrid_hide_author = sanitize_text_field( $_POST['pic_postgrid_hide_author'] );
+			update_post_meta( $post_id, 'pic_postgrid_hide_author', $pic_postgrid_hide_author );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_hide_readmore'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_hide_readmore', $_POST[ 'pic_postgrid_hide_readmore' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_hide_postdate' ] ) ) {
+			$pic_postgrid_hide_postdate = sanitize_text_field( $_POST['pic_postgrid_hide_postdate'] );
+			update_post_meta( $post_id, 'pic_postgrid_hide_postdate', $pic_postgrid_hide_postdate );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_color_readmore'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_color_readmore', $_POST[ 'pic_postgrid_color_readmore' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_hide_readmore' ] ) ) {
+			$pic_postgrid_hide_readmore = sanitize_text_field( $_POST['pic_postgrid_hide_readmore'] );
+			update_post_meta( $post_id, 'pic_postgrid_hide_readmore', $pic_postgrid_hide_readmore );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_color_readmore_hover'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_color_readmore_hover', $_POST[ 'pic_postgrid_color_readmore_hover' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_color_readmore' ] ) ) {
+			$pic_postgrid_color_readmore = sanitize_hex_color( $_POST['pic_postgrid_color_readmore'] );
+			update_post_meta( $post_id, 'pic_postgrid_color_readmore', $pic_postgrid_color_readmore );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_size_readmore'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_size_readmore', $_POST[ 'pic_postgrid_size_readmore' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_color_readmore_hover' ] ) ) {
+			$pic_postgrid_color_readmore_hover = sanitize_hex_color( $_POST['pic_postgrid_color_readmore_hover'] );
+			update_post_meta( $post_id, 'pic_postgrid_color_readmore_hover', $pic_postgrid_color_readmore_hover );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_color_postdate'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_color_postdate', $_POST[ 'pic_postgrid_color_postdate' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_size_readmore' ] ) ) {
+			$pic_postgrid_size_readmore = sanitize_text_field( $_POST['pic_postgrid_size_readmore'] );
+			update_post_meta( $post_id, 'pic_postgrid_size_readmore', $pic_postgrid_size_readmore );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_background_items'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_background_items', $_POST[ 'pic_postgrid_background_items' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_color_postdate' ] ) ) {
+			$pic_postgrid_color_postdate = sanitize_hex_color( $_POST['pic_postgrid_color_postdate'] );
+			update_post_meta( $post_id, 'pic_postgrid_color_postdate', $pic_postgrid_color_postdate );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_bordercolor_items'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_bordercolor_items', $_POST[ 'pic_postgrid_bordercolor_items' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_background_items' ] ) ) {
+			$pic_postgrid_background_items = sanitize_hex_color( $_POST['pic_postgrid_background_items'] );
+			update_post_meta( $post_id, 'pic_postgrid_background_items', $pic_postgrid_background_items );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_color_content'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_color_content', $_POST[ 'pic_postgrid_color_content' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_bordercolor_items' ] ) ) {
+			$pic_postgrid_bordercolor_items = sanitize_hex_color( $_POST['pic_postgrid_bordercolor_items'] );
+			update_post_meta( $post_id, 'pic_postgrid_bordercolor_items', $pic_postgrid_bordercolor_items );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_size_content'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_size_content', $_POST[ 'pic_postgrid_size_content' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_color_content' ] ) ) {
+			$pic_postgrid_color_content = sanitize_hex_color( $_POST['pic_postgrid_color_content'] );
+			update_post_meta( $post_id, 'pic_postgrid_color_content', $pic_postgrid_color_content );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_columns'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_columns', $_POST[ 'pic_postgrid_columns' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_size_content' ] ) ) {
+			$pic_postgrid_size_content = sanitize_text_field( $_POST['pic_postgrid_size_content'] );
+			update_post_meta( $post_id, 'pic_postgrid_size_content', $pic_postgrid_size_content );
 		}
 
-		#Checks for input and saves if needed
-		if( isset( $_POST['pic_postgrid_pagesitems'] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_pagesitems', $_POST[ 'pic_postgrid_pagesitems' ]  );
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_columns' ] ) ) {
+			$pic_postgrid_columns = sanitize_text_field( $_POST['pic_postgrid_columns'] );
+			update_post_meta( $post_id, 'pic_postgrid_columns', $pic_postgrid_columns );
 		}
 
-		#Value check and saves if needed
-		if( isset( $_POST[ 'pic_postgrid_navtab' ] ) ) {
-			update_post_meta( $post_id, 'pic_postgrid_navtab', $_POST['pic_postgrid_navtab'] );
-		} else {
-			update_post_meta( $post_id, 'pic_postgrid_navtab', 1 );
+		// Checks for input and sanitizes/saves if needed
+		if ( isset( $_POST[ 'pic_postgrid_laptop_columns' ] ) ) {
+			$pic_postgrid_laptop_columns = sanitize_text_field( $_POST['pic_postgrid_laptop_columns'] );
+			update_post_meta( $post_id, 'pic_postgrid_laptop_columns', $pic_postgrid_laptop_columns );
 		}
+
+		// Checks for input and sanitizes/saves if needed
+		if ( isset( $_POST[ 'pic_postgrid_tablet_columns' ] ) ) {
+			$pic_postgrid_tablet_columns = sanitize_text_field( $_POST['pic_postgrid_tablet_columns'] );
+			update_post_meta( $post_id, 'pic_postgrid_tablet_columns', $pic_postgrid_tablet_columns );
+		}
+
+		// Checks for input and sanitizes/saves if needed
+		if ( isset( $_POST[ 'pic_postgrid_mobile_columns' ] ) ) {
+			$pic_postgrid_mobile_columns = sanitize_text_field( $_POST['pic_postgrid_mobile_columns'] );
+			update_post_meta( $post_id, 'pic_postgrid_mobile_columns', $pic_postgrid_mobile_columns );
+		}
+
+		#Checks for input and sanitizes/saves if needed 
+		if ( isset( $_POST[ 'pic_postgrid_pagesitems' ] ) ) {
+			$pic_postgrid_pagesitems = sanitize_text_field( $_POST['pic_postgrid_pagesitems'] );
+			update_post_meta( $post_id, 'pic_postgrid_pagesitems', $pic_postgrid_pagesitems );
+		}
+
+	    #Checks for input and sanitizes/saves if needed
+	    if ( isset( $_POST['pic_postgrid_navtab'] ) ) {
+	        $pic_postgrid_navtab = sanitize_text_field( $_POST['pic_postgrid_navtab'] );
+	        update_post_meta( $post_id, 'pic_postgrid_navtab', $pic_postgrid_navtab );
+	    } else {
+	        update_post_meta( $post_id, 'pic_postgrid_navtab', 1 ); // default tab
+	    }
+
 	}
 	add_action('save_post', 'pic_postgrid_free_metainfo_saves');
 

@@ -43,7 +43,10 @@
 		$pic_postgrid_bordercolor_items    = get_post_meta($postid, 'pic_postgrid_bordercolor_items', true);
 		$pic_postgrid_color_content        = get_post_meta($postid, 'pic_postgrid_color_content', true);
 		$pic_postgrid_size_content         = get_post_meta($postid, 'pic_postgrid_size_content', true);
-		$pic_postgrid_columns              = get_post_meta($postid, 'pic_postgrid_columns', true);
+		$pic_postgrid_columns              = get_post_meta($postid, 'pic_postgrid_columns', true) ?: '3';
+		$pic_postgrid_laptop_columns       = get_post_meta($postid, 'pic_postgrid_laptop_columns', true) ?: '3';
+		$pic_postgrid_tablet_columns       = get_post_meta($postid, 'pic_postgrid_tablet_columns', true) ?: '2';
+		$pic_postgrid_mobile_columns       = get_post_meta($postid, 'pic_postgrid_mobile_columns', true) ?: '1';
 		$pic_postgrid_pagesitems           = get_post_meta($postid, 'pic_postgrid_pagesitems', true);
 
 		if( is_array( $pic_postgrid_catlist ) ){
@@ -72,7 +75,7 @@
 			$args = array(
 				'post_type'      => 'post',
 				'post_status'    => 'publish',
-				'posts_per_page' => -1,
+				'posts_per_page' => $pic_postgrid_pagesitems,
 				'orderby'        => $pic_postgrid_orderby,
 				'order'          => $pic_postgrid_order,
 			);

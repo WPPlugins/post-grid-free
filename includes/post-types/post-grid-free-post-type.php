@@ -80,4 +80,3 @@
 		}
 	}
 	add_action( 'manage_picgridfree_posts_custom_column' , 'pic_postgrid_free_add_posts_shortcode_display', 10, 2 );
-	
