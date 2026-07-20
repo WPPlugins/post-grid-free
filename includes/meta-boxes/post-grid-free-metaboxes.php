@@ -32,9 +32,9 @@
 	# Shortcode Page MetaBox Options
 	function pic_postgrid_free_metaboxes( $post, $args ) {
 
-		$pic_postgrid_catlist 			= get_post_meta($post->ID, 'pic_postgrid_catlist', true);
+		$pic_postgrid_catlist              = get_post_meta($post->ID, 'pic_postgrid_catlist', true);
 		if(empty($pic_postgrid_catlist)){
-			$pic_postgrid_catlist = array();
+		$pic_postgrid_catlist              = array();
 		}
 		$pic_postgrid_styles               = get_post_meta($post->ID, 'pic_postgrid_styles', true);
 		$pic_postgrid_orderby              = get_post_meta($post->ID, 'pic_postgrid_orderby', true);
@@ -66,12 +66,13 @@
 		$pic_postgrid_bordercolor_items    = get_post_meta($post->ID, 'pic_postgrid_bordercolor_items', true);
 		$pic_postgrid_color_content        = get_post_meta($post->ID, 'pic_postgrid_color_content', true);
 		$pic_postgrid_size_content         = get_post_meta($post->ID, 'pic_postgrid_size_content', true);
-		$pic_postgrid_columns             = get_post_meta($post->ID, 'pic_postgrid_columns', true) ?: '3';
-		$pic_postgrid_laptop_columns      = get_post_meta($post->ID, 'pic_postgrid_laptop_columns', true) ?: '3';
-		$pic_postgrid_tablet_columns      = get_post_meta($post->ID, 'pic_postgrid_tablet_columns', true) ?: '2';
-		$pic_postgrid_mobile_columns      = get_post_meta($post->ID, 'pic_postgrid_mobile_columns', true) ?: '1';
+		$pic_postgrid_columns              = get_post_meta($post->ID, 'pic_postgrid_columns', true) ?: '3';
+		$pic_postgrid_laptop_columns       = get_post_meta($post->ID, 'pic_postgrid_laptop_columns', true) ?: '3';
+		$pic_postgrid_tablet_columns       = get_post_meta($post->ID, 'pic_postgrid_tablet_columns', true) ?: '2';
+		$pic_postgrid_mobile_columns       = get_post_meta($post->ID, 'pic_postgrid_mobile_columns', true) ?: '1';
 		$pic_postgrid_pagesitems           = get_post_meta($post->ID, 'pic_postgrid_pagesitems', true);
 		$pic_postgrid_navtab               = get_post_meta($post->ID, 'pic_postgrid_navtab', true);
+		
 		if ( empty( $pic_postgrid_navtab ) ) {
 		    $pic_postgrid_navtab = 1;
 		}

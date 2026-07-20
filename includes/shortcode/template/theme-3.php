@@ -85,7 +85,7 @@
 		    font-size: 14px;
 		    text-transform: capitalize;
 		    color: <?php echo $pic_postgrid_color_postdate;?>;
-		}		
+		}
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-author i.fa,
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-date i.fa,
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-comments i.fa{

@@ -98,4 +98,3 @@
 		return ob_get_clean();
     }
 	add_shortcode( 'picpostgirds', 'pic_postgrid_free_shortcode_attr' );
-	
