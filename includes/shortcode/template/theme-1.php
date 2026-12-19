@@ -11,8 +11,8 @@
 		    overflow: hidden;
 		}
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-single-items {
-		    background: <?php echo $pic_postgrid_background_items;?>;
-		    border: 1px solid <?php echo $pic_postgrid_bordercolor_items;?>;
+		    background: <?php echo esc_attr( $pic_postgrid_background_items ); ?>;
+		    border: 1px solid <?php echo esc_attr( $pic_postgrid_bordercolor_items ); ?>;
 		    transition: .3s all ease;
 		}
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-single-items .picgrid-items-thumbnail{
@@ -36,15 +36,15 @@
 		    line-height: unset;
 		}
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-item-content h2.picgrid-title a {
-		    color: <?php echo $pic_postgrid_color_title;?>;
-		    text-transform: <?php echo $pic_postgrid_transform_title;?>;
-		    line-height: <?php echo $pic_postgrid_height_title;?>px;
-		    font-size: <?php echo $pic_postgrid_size_title;?>px;
-		    font-weight: <?php echo $pic_postgrid_fontweight_title;?>;
-		    font-style: <?php echo $pic_postgrid_fontstyle_title;?>;
+		    color: <?php echo esc_attr( $pic_postgrid_color_title ); ?>;
+		    text-transform: <?php echo esc_attr( $pic_postgrid_transform_title ); ?>;
+		    line-height: <?php echo esc_attr( $pic_postgrid_height_title ); ?>px;
+		    font-size: <?php echo esc_attr( $pic_postgrid_size_title ); ?>px;
+		    font-weight: <?php echo esc_attr( $pic_postgrid_fontweight_title ); ?>;
+		    font-style: <?php echo esc_attr( $pic_postgrid_fontstyle_title ); ?>;
 		}
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-item-content h2.picgrid-title a:hover {
-		  	color: <?php echo $pic_postgrid_color_title_hover;?>;
+		  	color: <?php echo esc_attr( $pic_postgrid_color_title_hover ); ?>;
 		}
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta{
 		    margin:0;
@@ -61,17 +61,17 @@
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-author a{
 		    font-size: 14px;
 		    text-transform: capitalize;
-		    color: <?php echo $pic_postgrid_color_author;?>;
+		    color: <?php echo esc_attr( $pic_postgrid_color_author ); ?>;
 		}
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-date {
 		    font-size: 14px;
 		    text-transform: capitalize;
-		    color: <?php echo $pic_postgrid_color_postdate;?>;
+		    color: <?php echo esc_attr( $pic_postgrid_color_postdate ); ?>;
 		}
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-comments {
 		    font-size: 14px;
 		    text-transform: capitalize;
-		    color: <?php echo $pic_postgrid_color_postdate;?>;
+		    color: <?php echo esc_attr( $pic_postgrid_color_postdate ); ?>;
 		}
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-author i.fa,
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-date i.fa,
@@ -80,17 +80,17 @@
 		    font-size: 15px;
 		}
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-item-content .picgrid-post-content p {
-		    font-size: <?php echo $pic_postgrid_size_content;?>px;
-		    color: <?php echo $pic_postgrid_color_content;?>;
+		    font-size: <?php echo esc_attr( $pic_postgrid_size_content ); ?>px;
+		    color: <?php echo esc_attr( $pic_postgrid_color_content ); ?>;
 		    margin-bottom: 15px;
 		}
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-item-content .picgrid-readmore-btn a {
-		    color: <?php echo $pic_postgrid_color_readmore;?>;
-		    font-size: <?php echo $pic_postgrid_size_readmore;?>px;
+		    color: <?php echo esc_attr( $pic_postgrid_color_readmore ); ?>;
+		    font-size: <?php echo esc_attr( $pic_postgrid_size_readmore ); ?>px;
 		    font-weight: 500;
 		}
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-item-content .picgrid-readmore-btn a:hover {
-		    color: <?php echo $pic_postgrid_color_readmore_hover;?>;
+		    color: <?php echo esc_attr( $pic_postgrid_color_readmore_hover ); ?>;
 		}
 		.picgrid-st1-area-<?php echo esc_attr($postid); ?> .picgrid-item-content .picgrid-readmore-btn a i.fa{
 		    margin-left:5px;

@@ -3,14 +3,12 @@
  * included in this file.
  */
 
- .pic_postgrid_settings {
+.pic_postgrid_settings {
   margin: 20px 0;
 }
 .pic_postgrid_settings .option-box {
   margin: 10px 0;
   padding: 10px;
-}
-.pic_postgrid_settings .option-box:hover {
 }
 .pic_postgrid_settings .option-box .option-title {
   font-size: 16px;
@@ -53,8 +51,6 @@
 }
 .pic_postgrid_settings .new_user_profile_social {
   margin: 15px 5px;
-}
-.pic_postgrid_settings ul.voting-bg-img-list {
 }
 .pic_postgrid_settings ul.voting-bg-img-list li {
   display: inline-block;

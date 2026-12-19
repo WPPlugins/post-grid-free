@@ -1,14 +1,14 @@
 <?php
 	/*
-	Plugin Name: Post Grid Free
-	Plugin URI: https://pickelements.com/postgrid
-	Description: Post Grid Free is a fully Responsive WordPress Plugin to display your WordPress post with different styles.
-	Version: 2.0.0
-	Author: Pickelements
-	Author URI: https://pickelements.com
-	License: GPLv2
-	Text Domain: post-grid-free
-	Domain Path: /languages
+		Plugin Name: Post Grid Free
+		Plugin URI: https://pickelements.com/postgrid
+		Description: Post Grid Free is a fully Responsive WordPress Plugin to display your WordPress post with different styles.
+		Version: 2.0.1
+		Author: Pickelements
+		Author URI: https://pickelements.com
+		License: GPLv2
+		Text Domain: post-grid-free
+		Domain Path: /languages
 	*/
 
 	// Exit if accessed directly

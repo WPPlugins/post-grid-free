@@ -11,8 +11,8 @@
 		    overflow: hidden;
 		}
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-single-items {
-		    background: <?php echo $pic_postgrid_background_items;?>;
-		    border: 1px solid <?php echo $pic_postgrid_bordercolor_items;?>;
+		    background: <?php echo esc_attr( $pic_postgrid_background_items ); ?>;
+		    border: 1px solid <?php echo esc_attr( $pic_postgrid_bordercolor_items ); ?>;
 		    transition: .3s all ease;
 		}
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .pic-picgrid-thumbnail{
@@ -33,7 +33,7 @@
 		    bottom: 30px;
 		}
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-single-items .overlay-post-tag a{
-		    color: <?php echo $pic_postgrid_color_postdate;?>;
+		    color: <?php echo esc_attr( $pic_postgrid_color_postdate ); ?>;
 		    background: #fff;
 		    padding: 8px 15px 8px 15px;
 		    font-size: 15px;
@@ -49,15 +49,15 @@
 		    margin-bottom:0;
 		}
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-item-content h2.picgrid-title a {
-		    color: <?php echo $pic_postgrid_color_title;?>;
-		    text-transform: <?php echo $pic_postgrid_transform_title;?>;
-		    line-height: <?php echo $pic_postgrid_height_title;?>px;
-		    font-size: <?php echo $pic_postgrid_size_title;?>px;
-		    font-weight: <?php echo $pic_postgrid_fontweight_title;?>;
-		    font-style: <?php echo $pic_postgrid_fontstyle_title;?>;
+		    color: <?php echo esc_attr( $pic_postgrid_color_title ); ?>;
+		    text-transform: <?php echo esc_attr( $pic_postgrid_transform_title ); ?>;
+		    line-height: <?php echo esc_attr( $pic_postgrid_height_title ); ?>px;
+		    font-size: <?php echo esc_attr( $pic_postgrid_size_title ); ?>px;
+		    font-weight: <?php echo esc_attr( $pic_postgrid_fontweight_title ); ?>;
+		    font-style: <?php echo esc_attr( $pic_postgrid_fontstyle_title ); ?>;
 		}
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-item-content h2.picgrid-title a:hover {
-		  	color: <?php echo $pic_postgrid_color_title_hover;?>;
+		  	color: <?php echo esc_attr( $pic_postgrid_color_title_hover ); ?>;
 		}
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta{
 		    margin:0;
@@ -74,17 +74,17 @@
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-author a{
 		    font-size: 14px;
 		    text-transform: capitalize;
-		    color: <?php echo $pic_postgrid_color_author;?>;
+		    color: <?php echo esc_attr( $pic_postgrid_color_author ); ?>;
 		}
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-date {
 		    font-size: 14px;
 		    text-transform: capitalize;
-		    color: <?php echo $pic_postgrid_color_postdate;?>;
+		    color: <?php echo esc_attr( $pic_postgrid_color_postdate ); ?>;
 		}
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-comments {
 		    font-size: 14px;
 		    text-transform: capitalize;
-		    color: <?php echo $pic_postgrid_color_postdate;?>;
+		    color: <?php echo esc_attr( $pic_postgrid_color_postdate ); ?>;
 		}
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-author i.fa,
 		.picgrid-st3-area-<?php echo esc_attr($postid); ?> .picgrid-item-content ul.picgrid-author-meta li.post-date i.fa,
@@ -102,12 +102,12 @@
 		<div class="picgrids-col-lg-<?php echo esc_attr( $pic_postgrid_columns ); ?> picgrids-col-md-<?php echo esc_attr( $pic_postgrid_laptop_columns ); ?> picgrids-col-sm-<?php echo esc_attr( $pic_postgrid_tablet_columns ); ?> picgrids-col-xs-<?php echo esc_attr( $pic_postgrid_mobile_columns ); ?>">
 			<div class="picgrid-single-items">
 				<?php if(has_post_thumbnail()) : ?>
-				<div class="pic-picgrid-thumbnail">
-					<?php the_post_thumbnail(); ?>
-		            <div class="overlay-post-tag">
-		               	<?php the_category(' '); ?>
-		            </div>
-				</div>
+					<div class="pic-picgrid-thumbnail">
+						<?php the_post_thumbnail(); ?>
+			            <div class="overlay-post-tag">
+			               	<?php the_category(' '); ?>
+			            </div>
+					</div>
 				<?php endif; ?>
 				<div class="picgrid-item-content">
 					<ul class="picgrid-author-meta">

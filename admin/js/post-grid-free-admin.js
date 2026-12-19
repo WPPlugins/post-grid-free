@@ -33,7 +33,7 @@
 		if($(this).parent().hasClass('active')){
 			$(this).parent().removeClass('active');
 		}else{
-			$(this).parent().addClass('active');	
+			$(this).parent().addClass('active');
 		}
 	});
 

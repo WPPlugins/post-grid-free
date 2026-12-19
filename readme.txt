@@ -3,8 +3,8 @@ Contributors: Pickelements
 Donate link: https://pickelements.com/postgrid
 Tags:  post, grid, post grid, post gird shortcode, WordPress Post Grid, nice Grid.
 Requires at least: 4.0
-Tested up to: 6.9
-Stable tag: 2.0.0
+Tested up to: 7.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,6 @@ Post Grid Free is a fully Responsive WordPress Plugin to display your WordPress 
 == Description ==
 
 Post Grid Free is a fully Responsive WordPress Plugin to display your WordPress post with different styles.
-
 
 <ul>
 	<li><a href="https://pickelements.com/postgrid">Live Demo</a></li>
@@ -76,6 +75,9 @@ When plugin active & all setup done please copy shortcode from shortcode page an
 
 
 == Changelog ==
+
+= 2.0.1 =
+* Update Options page.
 
 = 2.0.0 =
  * Latest Version Compatibility Issue.

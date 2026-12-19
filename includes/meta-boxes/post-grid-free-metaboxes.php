@@ -6,24 +6,24 @@
 
 	function pic_postgrid_register_metaarea(){
 		add_meta_box(
-			'pic_postgrid_all_metaboxes_id', 						# Metabox
-			__( 'Post Grid Settings', 'post-grid-free' ),  		# Title
-			'pic_postgrid_free_metaboxes', 							# $callback
-			'picgridfree', 										# $page
+			'pic_postgrid_all_metaboxes_id', 				# Metabox
+			__( 'Post Grid Settings', 'post-grid-free' ),  	# Title
+			'pic_postgrid_free_metaboxes', 					# $callback
+			'picgridfree', 									# $page
 			'normal'
 		);
 		add_meta_box(
-			'pic_postgrid_all_metaboxes_id0', 						# Metabox
-			__( 'Post Grid Shortcode', 'post-grid-free' ),  		# Title
+			'pic_postgrid_all_metaboxes_id0', 				# Metabox
+			__( 'Post Grid Shortcode', 'post-grid-free' ),  # Title
 			'pic_postgrid_free_shortcodes', 				# $callback
-			'picgridfree', 										# $page
+			'picgridfree', 								    # $page
 			'side'
 		);
 		add_meta_box(
-			'pic_postgrid_all_metaboxes_id1', 						# Metabox
-			__( 'Need Support', 'post-grid-free' ),  				# Title
-			'pic_postgrid_free_ratings', 							# $callback
-			'picgridfree', 										# $page
+			'pic_postgrid_all_metaboxes_id1', 				# Metabox
+			__( 'Need Support', 'post-grid-free' ),  		# Title
+			'pic_postgrid_free_ratings', 					# $callback
+			'picgridfree', 									# $page
 			'side'
 		);
 	}
@@ -257,6 +257,7 @@
 					</div>
 				</li>
 				<!-- Tab 2  -->
+
 				<li style="<?php if($pic_postgrid_navtab == 2){echo "display: block;";} else{ echo "display: none;"; }?>" class="box2 tab-box <?php if($pic_postgrid_navtab == 2){echo "active";}?>">
 
 					<div class="option-box">
