@@ -127,7 +127,6 @@
 	<div class="picgrid-st2-area-<?php echo esc_attr($postid); ?>">
 		<?php
 		while ( $pic_postquery->have_posts() ) : $pic_postquery->the_post();
-			$content = get_the_content(get_the_ID());
 		?>
 		<div class="picgrids-col-lg-<?php echo esc_attr( $pic_postgrid_columns ); ?> picgrids-col-md-<?php echo esc_attr( $pic_postgrid_laptop_columns ); ?> picgrids-col-sm-<?php echo esc_attr( $pic_postgrid_tablet_columns ); ?> picgrids-col-xs-<?php echo esc_attr( $pic_postgrid_mobile_columns ); ?>">
 			<div class="picgrid-single-items">
@@ -139,17 +138,21 @@
 				<?php endif; ?>
 				<div class="picgrid-item-content">
 					<ul class="picgrid-author-meta">
-						<li class="post-author"><i class="fa fa-user"></i><?php the_author_posts_link(); ?></li>
-						<li class="post-date"><i class="fa fa-clock-o"></i><?php echo esc_html ( get_the_date() ); ?></li>
-						<li class="post-comments"><i class="fa fa-comments"></i><?php comments_number( '0 Comments', '1 Comment', '% Comments' ); ?></li>
+						<?php if ( '2' !== (string) $pic_postgrid_hide_author ) : ?>
+							<li class="post-author"><i aria-hidden="true" class="fa fa-user"></i><?php the_author_posts_link(); ?></li>
+						<?php endif; ?>
+						<?php if ( '2' !== (string) $pic_postgrid_hide_postdate ) : ?>
+							<li class="post-date"><i aria-hidden="true" class="fa fa-clock-o"></i><?php echo esc_html ( get_the_date() ); ?></li>
+						<?php endif; ?>
+						<li class="post-comments"><i aria-hidden="true" class="fa fa-comments"></i><?php comments_number( __( '0 Comments', 'post-grid-free' ), __( '1 Comment', 'post-grid-free' ), __( '% Comments', 'post-grid-free' ) ); ?></li>
 					</ul>
 					<h2 class="picgrid-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 					<div class="picgrid-post-content">
-						<p><?php echo wp_trim_words( $content, '20', '' ); ?></p>
+						<p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20, '' ) ); ?></p>
 					</div>
 					<?php if( $pic_postgrid_hide_readmore == 1 ) : ?>
 					<div class="picgrid-readmore-btn">
-						<a href="<?php the_permalink();?>"><?php echo esc_html__( 'Read More', 'post-grid-free' ); ?> <i class="fa fa-arrow-right"></i></a>
+						<a href="<?php the_permalink();?>"><?php echo esc_html__( 'Read More', 'post-grid-free' ); ?> <i aria-hidden="true" class="fa fa-arrow-right"></i></a>
 					</div>
 					<?php endif; ?>
 				</div>

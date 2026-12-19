@@ -1,49 +1,22 @@
 (function( $ ) {
 	'use strict';
 
-	/**
-	 * All of the code for your admin-facing JavaScript source
-	 * should reside in this file.
-	 *
-	 * Note: It has been assumed you will write jQuery code here, so the
-	 * $ function reference has been prepared for usage within the scope
-	 * of this function.
-	 *
-	 * This enables you to define handlers, for when the DOM is ready:
-	 *
-	 * $(function() {
-	 *
-	 * });
-	 *
-	 * When the window is loaded:
-	 *
-	 * $( window ).load(function() {
-	 *
-	 * });
-	 *
-	 * ...and/or other possibilities.
-	 *
-	 * Ideally, it is not considered best practise to attach more than a
-	 * single DOM-ready or window-load handler for a particular page.
-	 * Although scripts in the WordPress core, Plugins and Themes may be
-	 * practising this, we should strive to set a better example in our own work.
-	 */
+	// Color pickers.
+	$( function() {
+		$( '#pic_postgrid_color_title, #pic_postgrid_color_title_hover, #pic_postgrid_background_items, #pic_postgrid_bordercolor_items, #pic_postgrid_color_content, #pic_postgrid_color_author, #pic_postgrid_color_postdate, #pic_postgrid_color_readmore_hover, #pic_postgrid_color_readmore' ).wpColorPicker();
+	} );
 
-	$(document).on('click', '.expandable .header', function(){
-		if($(this).parent().hasClass('active')){
-			$(this).parent().removeClass('active');
-		}else{
-			$(this).parent().addClass('active');
-		}
-	});
+	// Settings tabs (scoped to the Post Grid metabox so other .active elements are untouched).
+	$( document ).on( 'click', '.pic_postgrid_settings .tab-nav li', function() {
+		var $tab = $( this ),
+			nav  = $tab.attr( 'nav' ),
+			$box = $tab.closest( '.pic_postgrid_settings' );
 
-	$(document).on('click', '.tab-nav li', function(){
-		$(".active").removeClass("active");
-		$(this).addClass("active");
-		var nav = $(this).attr("nav");
-		$(".box li.tab-box").css("display","none");
-		$(".box"+nav).css("display","block");
-		$("#pic_postgrid_navtab").val(nav);
-	});
+		$box.find( '.tab-nav li' ).removeClass( 'active' );
+		$tab.addClass( 'active' );
+		$box.find( '.box > li.tab-box' ).removeClass( 'active' ).css( 'display', 'none' );
+		$box.find( '.box > li.box' + nav ).addClass( 'active' ).css( 'display', 'block' );
+		$( '#pic_postgrid_navtab' ).val( nav );
+	} );
 
 })( jQuery );

@@ -41,14 +41,17 @@
 			'labels'                => $labels,
 			'supports'              => array( 'title'),
 			'hierarchical'          => false,
-			'public'                => true,
+			'public'                => false,
 			'show_ui'               => true,
 			'show_in_admin_bar'     => false,
 			'show_in_nav_menus'     => false,
 			'can_export'            => true,
-			'has_archive'           => true,
+			'has_archive'           => false,
 			'exclude_from_search'   => true,
-			'publicly_queryable'    => true,
+			'publicly_queryable'    => false,
+			'rewrite'               => false,
+			'query_var'             => false,
+			'show_in_rest'          => false,
 			'capability_type'       => 'page',
 		);
 		register_post_type( 'picgridfree', $args );
@@ -57,10 +60,6 @@
 
 	# Post Grid Free Register Column
 	function pic_postgrid_free_add_shortcode_column( $columns ) {
-		$order='asc';
-		if($_GET['order']=='asc') {
-			$order='desc';
-		}
 		$columns = array(
 			"cb"        => "<input type=\"checkbox\" />",
 			"title"     => __('Shortcode Name', 'post-grid-free'),
@@ -75,8 +74,17 @@
 	function pic_postgrid_free_add_posts_shortcode_display( $column, $post_id ) {
 		if ( $column == 'shortcode' ){
 			?>
-			<input style="background:#ddd" type="text" onClick="this.select();" value="[picpostgirds <?php echo 'id=&quot;'.$post_id.'&quot;';?>]" />
+			<input style="background:#ddd" type="text" readonly onClick="this.select();" value="<?php echo esc_attr( '[picpostgirds id="' . absint( $post_id ) . '"]' ); ?>" />
 			<?php
 		}
 	}
 	add_action( 'manage_picgridfree_posts_custom_column' , 'pic_postgrid_free_add_posts_shortcode_display', 10, 2 );
+
+	# Grids are not public pages any more: flush the old /picgridfree/ rewrite rules once after updating.
+	function pic_postgrid_free_maybe_flush_rewrite() {
+		if ( get_option( 'pic_postgrid_free_version' ) !== PIC_POSTGRID_FREE_VERSION ) {
+			flush_rewrite_rules( false );
+			update_option( 'pic_postgrid_free_version', PIC_POSTGRID_FREE_VERSION );
+		}
+	}
+	add_action( 'init', 'pic_postgrid_free_maybe_flush_rewrite', 20 );

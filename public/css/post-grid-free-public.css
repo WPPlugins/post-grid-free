@@ -76,7 +76,7 @@
 }
 
 /* xs */
-@media (max-width: 651px) {
+@media (max-width: 649px) {
   .picgrids-col-xs-1{
     width: 100%;
   }
@@ -94,5 +94,28 @@
   }
   .picgrids-col-xs-6{
     width: 16.66666666666667%;
+  }
+}
+
+/* No-results message */
+.picgrid-no-posts {
+  margin: 0;
+}
+
+/* Keyboard focus */
+div[class*="picgrid-st"] a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  div[class*="picgrid-st"] *,
+  div[class*="picgrid-st"] *::before,
+  div[class*="picgrid-st"] *::after {
+    transition: none !important;
+  }
+  div[class*="picgrid-st"] img {
+    transform: none !important;
   }
 }
